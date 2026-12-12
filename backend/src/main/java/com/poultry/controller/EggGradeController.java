@@ -1,0 +1,47 @@
+package com.poultry.controller;
+
+import com.poultry.dto.EggGradeDto;
+import com.poultry.service.EggGradeService;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/egg-grades")
+@RequiredArgsConstructor
+@Tag(name = "Egg Grades")
+public class EggGradeController {
+
+    private final EggGradeService service;
+
+    @GetMapping
+    public List<EggGradeDto.Response> list() {
+        return service.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public EggGradeDto.Response get(@PathVariable Long id) {
+        return service.findById(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public EggGradeDto.Response create(@Valid @RequestBody EggGradeDto.Request request) {
+        return service.create(request);
+    }
+
+    @PutMapping("/{id}")
+    public EggGradeDto.Response update(@PathVariable Long id, @Valid @RequestBody EggGradeDto.Request request) {
+        return service.update(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
+}

@@ -11,7 +11,7 @@ A comprehensive web-based **Poultry Farm Management System** developed to digiti
 <!-- Add your actual application screenshots in frontend/docs/images/ -->
 
 ### Dashboard
-![Dashboard](frontend/docs/images/dashboard.png)
+[![Dashboard](frontend/docs/images/dashboard.png)](https://github.com/Priyadharshweb/Poultry-Farm-Management-System/blob/b3cb561f5e16411ec6278d48a422a8f2e651301a/frontend/docs/image.png)
 
 ### Farm Management
 ![Farm Management](frontend/docs/images/farms.png)
